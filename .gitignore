@@ -1,0 +1,9 @@
+# Dependensi dan hasil build
+node_modules/
+src/output.css
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+
+.prettierignore
