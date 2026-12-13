@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Geist', 'Inter', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    --color-paper: #f9f9f9;
+    --color-ink: #1c1c1c;
+    --color-ink-deep: #141414;
+    --color-ink-soft: #3b3f3c;
+    --color-muted: #5e5e5e;
+    --color-line: #e1e3e1;
+    --color-plate: #f3f3f3;
+    --color-plate-deep: #e4e4e4;
+
+    --color-accent: #0066ff;
+    --color-brand: #0052cc;
+    --color-brand-deep: #091e42;
+    --color-brand-200: #dbeafe;
+
+    --text-hero: clamp(44px, 5.2vw, 88px);
+    --text-h2: 56px;
+    --text-h2--line-height: 1.02;
+    --text-h2-sm: 40px;
+    --text-h2-sm--line-height: 1.02;
+    --text-quote: clamp(26px, 2.6vw, 40px);
+    --text-quote--line-height: 1.18;
+    --text-statement: clamp(24px, 2.6vw, 38px);
+    --text-statement--line-height: 1.24;
+    --text-label: 12px;
+    --text-label--line-height: 1.5;
+    --text-label--letter-spacing: 0.06em;
+
+    --tracking-display: -0.035em;
+    --tracking-label: 0.06em;
+    --tracking-label-wide: 0.08em;
+
+    --radius-btn: 12px;
+    --radius-card: 20px;
+    --radius-plate: 24px;
+    --radius-panel: 40px;
+
+    --shadow-nav: 0 12px 32px rgb(0 0 0 / 0.18);
+    --shadow-card: 0 26px 46px -24px rgb(28 28 28 / 0.32);
+    --shadow-card-hover: 0 40px 64px -26px rgb(28 28 28 / 0.38);
+    --shadow-soft: 0 1px 2px rgb(28 28 28 / 0.04), 0 12px 32px -12px rgb(28 28 28 / 0.12);
+    --shadow-accent: 0 8px 24px -6px rgb(0 102 255 / 0.35);
+    --shadow-plate: 0 30px 60px -28px rgb(28 28 28 / 0.55);
+    --shadow-plate-hover: 0 28px 60px -15px rgb(0 0 0 / 0.42), 0 0 40px -10px rgb(0 102 255 / 0.22);
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --container-site: 1200px;
+
+    --animate-menu-in: menu-in 0.35s var(--ease-out);
+
+    @keyframes menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
+        }
+    }
+}
+
+@theme inline {
+    --drop-shadow-nav: 0 0 0.6px rgb(249 249 249 / 0.35), 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+    }
+    ::selection {
+        background-color: var(--color-accent);
+        color: #fff;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+    }
+    .on-dark :focus-visible {
+        outline-color: var(--color-accent);
+    }
+    img {
+        user-select: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important;
+        }
+    }
+}
+
+@utility wrap {
+    width: min(var(--container-site), 100% - 40px);
+    margin-inline: auto;
+}
+
+@utility bg-grid {
+    background-image: linear-gradient(rgb(249 249 249 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(249 249 249 / 0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: center;
+}
