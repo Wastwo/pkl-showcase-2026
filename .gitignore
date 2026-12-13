@@ -1,6 +1,6 @@
 # Dependensi dan hasil build
 node_modules/
-src/output.css
+dist/
 
 # File sistem operasi
 .DS_Store
