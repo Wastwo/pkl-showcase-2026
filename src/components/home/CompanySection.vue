@@ -16,7 +16,7 @@ const cornerMarks = [
         <div class="wrap" data-aos="fade-up">
             <DarkPlate class="p-7 sm:p-10 lg:p-12">
                 <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                    <figure class="relative flex min-h-52.5ex-col justify-between lg:col-span-5 lg:min-h-75">
+                    <figure class="relative flex min-h-52.5 flex-col items-center justify-center text-center lg:col-span-5 lg:min-h-75">
                         <span class="absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" aria-hidden="true">
                             <span class="absolute inset-0 bg-grid"></span>
                             <span
@@ -24,7 +24,7 @@ const cornerMarks = [
                             ></span>
                         </span>
 
-                        <div class="relative grid flex-1 place-items-center">
+                        <div class="relative grid place-items-center">
                             <div class="relative p-7 sm:p-8">
                                 <span
                                     v-for="mark in cornerMarks"
@@ -45,7 +45,7 @@ const cornerMarks = [
                             </div>
                         </div>
 
-                        <figcaption class="relative mt-6 flex items-center justify-between font-mono text-[11px] tracking-widest text-white/50 uppercase">
+                        <figcaption class="relative mt-5 flex flex-col items-center gap-1 font-mono text-[11px] tracking-widest text-white/50 uppercase">
                             <span>SBX ONE STUDIO</span>
                             <span>EST. 2024</span>
                         </figcaption>
