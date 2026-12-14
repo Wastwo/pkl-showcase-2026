@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { findProject, projects } from '@/data/projects.js';
 import { toTwoDigits } from '@/utils/format.js';
 import { getScreenshotAttrs } from '@/utils/screenshot.js';
+import IconArrow from '@/components/icons/IconArrow.vue';
 import IconGithub from '@/components/icons/IconGithub.vue';
 import ArrowLink from '@/components/ui/ArrowLink.vue';
 import CtaButton from '@/components/ui/CtaButton.vue';
@@ -62,6 +63,8 @@ const SCREENSHOT_SIZES = '(min-width: 1240px) 1200px, calc(100vw - 40px)';
 
     <footer class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-black/10 py-8">
         <ArrowLink :to="backToProjects" back>Kembali ke Proyek</ArrowLink>
-        <a href="#top" class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-ink/60 uppercase transition-colors hover:text-ink">Kembali ke atas ↑</a>
+        <a href="#top" class="group inline-flex min-h-11 items-center gap-1.5 font-mono text-xs tracking-wider text-ink/60 uppercase transition-colors hover:text-ink"
+            >Kembali ke atas<IconArrow class="size-3.5 -rotate-90 transition-[translate] duration-300 ease-out group-hover:-translate-y-0.75" aria-hidden="true"
+        /></a>
     </footer>
 </template>

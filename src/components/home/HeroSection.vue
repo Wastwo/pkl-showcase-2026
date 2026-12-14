@@ -5,6 +5,7 @@ import { toTwoDigits } from '@/utils/format.js';
 import { getScreenshotAttrs } from '@/utils/screenshot.js';
 import ArrowLink from '@/components/ui/ArrowLink.vue';
 import CtaButton from '@/components/ui/CtaButton.vue';
+import IconArrow from '@/components/icons/IconArrow.vue';
 
 const sideCardClasses = 'md:w-[35%] md:translate-y-4 md:z-10 md:shadow-[0_18px_40px_-15px_rgba(0,0,0,0.12)]';
 const cardPlacementClasses = [
@@ -48,7 +49,7 @@ const getCardImageAttrs = (slug, index) => getScreenshotAttrs(slug, 'desktop', S
                 >
                     <span class="font-mono text-white/60">{{ toTwoDigits(index + 1) }}</span>
                     {{ project.title }}
-                    <span>↗</span>
+                    <IconArrow class="size-3.5 -rotate-45" aria-hidden="true" />
                 </span>
             </RouterLink>
         </nav>

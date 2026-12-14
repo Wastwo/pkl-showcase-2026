@@ -2,12 +2,14 @@
 import { externalUrls, navLinks } from '@/data/home.js';
 import { findProject } from '@/data/projects.js';
 import ExternalLink from '@/components/ui/ExternalLink.vue';
+import IconArrow from '@/components/icons/IconArrow.vue';
 
 const externalLinks = [
     { href: externalUrls.githubProfile, label: 'GitHub Wastwo' },
     { href: externalUrls.githubOrganization, label: 'GitHub SBX-One' },
     { href: findProject('shopping-cart').demoUrl, label: 'Demo Shopping Cart' },
 ];
+const currentYear = new Date().getFullYear();
 const footerNavLinks = navLinks.filter(link => link.id !== 'beranda');
 
 const underlineClasses =
@@ -23,7 +25,7 @@ const labelClasses = 'font-mono text-label font-medium tracking-label-wide upper
                 <div class="col-span-full flex flex-col gap-3.5 lg:col-auto">
                     <img loading="lazy" decoding="async" src="/assets/images/sbx-logo-96.webp" alt="SBX ONE STUDIO" width="96" height="85" class="size-11 object-contain" />
                     <p :class="labelClasses">Wastu Kayana · Frontend Developer Intern</p>
-                    <p :class="labelClasses" class="text-paper/60">©2026</p>
+                    <p :class="labelClasses" class="text-paper/60">©{{ currentYear }}</p>
                 </div>
                 <nav aria-labelledby="footer-nav-label">
                     <p id="footer-nav-label" :class="labelClasses" class="text-paper/60">Navigasi</p>
@@ -41,11 +43,10 @@ const labelClasses = 'font-mono text-label font-medium tracking-label-wide upper
                         <li v-for="link in externalLinks" :key="link.href">
                             <ExternalLink class="group inline-flex min-h-8 items-center gap-1.5 text-[15px] leading-[1.2] font-medium text-paper" :href="link.href"
                                 ><span :class="underlineClasses" class="whitespace-nowrap">{{ link.label }}</span
-                                ><span
-                                    class="text-[13px] opacity-60 transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                                ><IconArrow
+                                    class="size-3.5 -rotate-45 opacity-60 transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                                     aria-hidden="true"
-                                    >↗</span
-                                ></ExternalLink
+                                /></ExternalLink
                             >
                         </li>
                     </ul>
@@ -63,7 +64,7 @@ const labelClasses = 'font-mono text-label font-medium tracking-label-wide upper
                 <p :class="labelClasses">PKL 2026 · SBX ONE STUDIO</p>
                 <a href="#top" :class="labelClasses" class="group inline-flex min-h-11 items-center gap-1.5 text-paper">
                     Kembali ke atas
-                    <span class="text-[13px] opacity-60 transition-[translate,opacity] duration-300 ease-out group-hover:-translate-y-0.75 group-hover:opacity-100" aria-hidden="true">↑</span>
+                    <IconArrow class="size-3.5 -rotate-90 opacity-60 transition-[translate,opacity] duration-300 ease-out group-hover:-translate-y-0.75 group-hover:opacity-100" aria-hidden="true" />
                 </a>
             </div>
         </div>
